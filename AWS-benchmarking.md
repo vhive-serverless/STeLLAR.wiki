@@ -1,0 +1,6 @@
+To get started with the AWS benchmarking process:
+
+1. Create an AWS account.
+2. IAM console -> Roles -> Create Role -> Lambda -> AWSLambdaBasicExectionRole. Take note of this **role**'s **ARN** (e.g., `arn:aws:iam::12-DIGIT-NUMBER:role/NAME`).
+3. IAM console -> Users -> Create User. Then select the user, go to Summary -> Security credentials -> Create access key. Take note of your **Access key ID** (e.g., `AKIAU4EZSQEM3S42BXY5`) and **Secret access key** (e.g., `vAbqZTA3MpxctAi4zvS5QW4Qvvhpkg53lALgDUDV`).
+4. Configure your local AWS CLI by running `aws configure` and fill in with your Access key ID and Secret access key. The default region name used in the client is `us-west-1`.
