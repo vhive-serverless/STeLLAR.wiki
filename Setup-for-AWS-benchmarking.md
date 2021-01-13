@@ -5,3 +5,6 @@ To get started with the AWS benchmarking process:
 3. IAM console -> Users -> Create User. Then select the user, go to Summary -> Security credentials -> Create access key. Take note of your **Access key ID** (e.g., `AKIAU4EZSQEM3S42BXY5`) and **Secret access key** (e.g., `vAbqZTA3MpxctAi4zvS5QW4Qvvhpkg53lALgDUDV`).
 4. Configure your local AWS CLI by running `aws configure` and fill in with your Access key ID and Secret access key. The default region name used in the client is `us-west-1`.
 5. Replace the value of constant `lambdaExecutionRole` in `src/setup/deployment/connection/amazon/deploy.go` with the role ARN from step 2.
+
+Notes:
+- To enable [deployment via container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-create-1), attach the `AmazonEC2ContainerRegistryFullAccess` permission policy to your user.
