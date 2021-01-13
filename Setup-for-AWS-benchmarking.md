@@ -7,4 +7,4 @@ To get started with the AWS benchmarking process:
 5. Replace the value of constant `lambdaExecutionRole` in `src/setup/deployment/connection/amazon/deploy.go` with the role ARN from step 2.
 
 Notes:
-- To enable [deployment via container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-create-1), attach the `AmazonEC2ContainerRegistryFullAccess` permission policy to your user.
+- To enable [deployment via container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-create-1), attach the `AmazonEC2ContainerRegistryFullAccess` permission policy to your user in the IAM console.
