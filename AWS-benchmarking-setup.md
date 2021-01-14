@@ -5,5 +5,5 @@
 5. Replace the value of constant `lambdaExecutionRole` in `src/setup/deployment/connection/amazon/deploy.go` with the role ARN from step 2.
 
 To enable [deployment via container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-create-1):
-1. Attach the `AmazonEC2ContainerRegistryFullAccess` permission policy to your user in the IAM console.
+1. IAM console -> Users. Select your user created in step 2 and attach the `AmazonEC2ContainerRegistryFullAccess` permission policy to it.
 2. Create a private Amazon ECR repository with name `vhive-bench`.
