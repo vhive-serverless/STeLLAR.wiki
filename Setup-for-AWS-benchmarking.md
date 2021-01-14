@@ -6,5 +6,6 @@ To get started with the AWS benchmarking process:
 4. Configure your local AWS CLI by running `aws configure` and fill in with your Access key ID and Secret access key. The default region name used in the client is `us-west-1`.
 5. Replace the value of constant `lambdaExecutionRole` in `src/setup/deployment/connection/amazon/deploy.go` with the role ARN from step 2.
 
-Notes:
-- To enable [deployment via container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-create-1), attach the `AmazonEC2ContainerRegistryFullAccess` permission policy to your user in the IAM console.
+To enable [deployment via container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-create-1):
+1. Attach the `AmazonEC2ContainerRegistryFullAccess` permission policy to your user in the IAM console.
+2. Create a private Amazon ECR repository with name `vhive-bench`.
