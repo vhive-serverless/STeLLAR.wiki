@@ -44,17 +44,6 @@ sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/inline/
 
 ### vHive storage data transfers:
 
-
-* Create K8s minio bucket:
-
-```
-wget https://dl.min.io/client/mc/release/linux-amd64/mc
-chmod +x mc
-sudo mv mc /usr/local/bin
-mc alias set myminio http://10.96.0.46:9000 minio minio123
-mc mb myminio/mybucket
-```
-
 * Create K8s minio storage:
 
 ```
@@ -64,6 +53,16 @@ MINIO_NODE_NAME=$HOSTNAME MINIO_PATH=/minio-storage envsubst < pv.yaml | kubectl
 kubectl apply -f pv-claim.yaml
 kubectl apply -f deployment.yaml
 kubectl apply -f service.yaml
+```
+
+* Create K8s minio bucket:
+
+```
+wget https://dl.min.io/client/mc/release/linux-amd64/mc
+chmod +x mc
+sudo mv mc /usr/local/bin
+mc alias set myminio http://10.96.0.46:9000 minio minio123
+mc mb myminio/mybucket
 ```
 
 
