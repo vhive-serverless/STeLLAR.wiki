@@ -40,9 +40,9 @@ kn service apply consumer -f prod-cons.yaml --concurrency-target 1 --scale=1
 * vHive storage data transfers:
     * Create K8s minio storage:
 ```
-sudo mkdir -p ~/minio-storage
+sudo mkdir -p /minio-storage
 cd ~/vhive/configs/storage/minio
-MINIO_NODE_NAME=$HOSTNAME MINIO_PATH=~/minio-storage envsubst < pv.yaml | kubectl apply -f -
+MINIO_NODE_NAME=$HOSTNAME MINIO_PATH=/minio-storage envsubst < pv.yaml | kubectl apply -f -
 kubectl apply -f pv-claim.yaml
 kubectl apply -f deployment.yaml
 kubectl apply -f service.yaml
