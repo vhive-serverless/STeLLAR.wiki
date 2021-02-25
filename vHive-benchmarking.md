@@ -39,4 +39,14 @@ kn service apply consumer -f prod-cons.yaml --concurrency-target 1 --scale=1
 `sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/inline/vhive/quick-warm-IAT10s.json`
 
 * vHive storage data transfers:
+Create K8s minio storage:
+```
+sudo mkdir -p ~/minio-storage
+cd ~/vhive/configs/storage/minio
+MINIO_NODE_NAME=$HOSTNAME MINIO_PATH=~/minio-storage envsubst < pv.yaml | kubectl apply -f -
+kubectl apply -f pv-claim.yaml
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+```
+Run the tool:
 `sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/storage/vhive-minio/quick-warm-IAT10s.json`
