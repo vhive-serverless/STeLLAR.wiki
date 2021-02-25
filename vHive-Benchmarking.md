@@ -49,4 +49,11 @@ kubectl apply -f pv-claim.yaml
 kubectl apply -f deployment.yaml
 kubectl apply -f service.yaml
 ```
+
+    * Create K8s minio bucket:
+```
+
+```
+
+    * Create K8s minio bucket:
 `sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/storage/vhive-minio/quick-warm-IAT10s.json`
