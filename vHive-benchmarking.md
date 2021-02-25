@@ -1,12 +1,42 @@
-For the setup, please run:
+1. For the setup, please run:
 ```
 git clone --single-branch --branch deployment https://github.com/ease-lab/vhive-bench.git
 cd vhive-bench
 sudo bash initialize_machine.sh
 ```
 
-For benchmarking vHive inline data transfers:
+2. Data transfer functions then need to be deployed to vHive:
+
+Save the following in `prod-cons.yaml`:
+```
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - image: crccheck/hello-world:latest # Stub image. See https://github.com/ease-lab/vhive/issues/68
+          ports:
+            - name: h2c # For GRPC support
+              containerPort: 50051
+          env:
+            - name: GUEST_PORT # Port on which the firecracker-containerd container is accepting requests
+              value: "50051"
+            - name: GUEST_IMAGE # Container image to use for firecracker-containerd container
+              value: "vhiveease/vhive-bench:latest"
+```
+
+Start the VMs:
+```
+kn service apply producer -f prod-cons.yaml --concurrency-target 1 --scale=1
+kn service apply consumer -f prod-cons.yaml --concurrency-target 1 --scale=1
+```
+
+3. Benchmarking:
+* vHive inline data transfers:
 `sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/inline/vhive/quick-warm-IAT10s.json`
 
-For benchmarking vHive storage data transfers:
+* vHive storage data transfers:
 `sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/storage/vhive-minio/quick-warm-IAT10s.json`
