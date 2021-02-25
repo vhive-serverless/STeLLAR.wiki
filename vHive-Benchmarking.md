@@ -2,7 +2,7 @@
 ```
 git clone --single-branch --branch deployment https://github.com/ease-lab/vhive-bench.git
 cd vhive-bench
-sudo bash initialize_machine.sh
+bash initialize_machine.sh
 ```
 
 2. Data transfer functions then need to be deployed to vHive:
