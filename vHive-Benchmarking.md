@@ -52,8 +52,9 @@ kubectl apply -f service.yaml
 
     * Create K8s minio bucket:
 ```
-
+mc alias set myminio http://10.96.0.46:9000 minio minio123
+mc mb myminio/mybucket
 ```
 
-    * Create K8s minio bucket:
+    * Run the tool:
 `sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/storage/vhive-minio/quick-warm-IAT10s.json`
