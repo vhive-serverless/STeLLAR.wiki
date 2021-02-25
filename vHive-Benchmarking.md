@@ -9,6 +9,7 @@ bash initialize_machine.sh
 
 * Save the following in `prod-cons.yaml`:
 ```
+cat > prod-cons.yaml <<- EOM
 apiVersion: serving.knative.dev/v1
 kind: Service
 metadata:
@@ -26,6 +27,7 @@ spec:
               value: "50051"
             - name: GUEST_IMAGE # Container image to use for firecracker-containerd container
               value: "vhiveease/vhive-bench:latest"
+EOM
 ```
 
 * Start the VMs:
