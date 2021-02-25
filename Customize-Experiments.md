@@ -25,3 +25,5 @@ Sub-experiment array settings:
 - `GatewaysNumber` (default `1`) Integer representing how many endpoints to use from the endpoints file for this sub-experiment.
 - `Visualization` (default `cdf`) The type of visualization to create (`histogram`, `cdf`, `bar`, `all`, `none`).
 - `FunctionMemoryMB` (default `128`) How much memory should the benchmarked function allocate. *Note: does not do anything with vHive*
+- `DataTransferChainLength` (default `1`) Chain length to use for this data transfer experiment. If this is 1, this will simply be a burstiness experiment.
+- `StorageTransfer` (default `false`) Should the data transfer experiment use storage (e.g., S3 or minio) for the transmission?
