@@ -1,11 +1,11 @@
-1. For the basic setup, please run:
+## Pre-requisites
 ```
 git clone --single-branch --branch deployment https://github.com/ease-lab/vhive-bench.git
 cd vhive-bench
 bash initialize_machine.sh
 ```
 
-2. Data transfer functions then need to be deployed to vHive:
+## Data transfer functions then need to be deployed to vHive:
 
 * Save the following in `prod-cons.yaml`:
 ```
@@ -30,17 +30,33 @@ spec:
 EOM
 ```
 
-* Start the VMs:
+* Start the functions:
 ```
 kn service apply producer -f prod-cons.yaml --concurrency-target 1 --scale=1
 kn service apply consumer -f prod-cons.yaml --concurrency-target 1 --scale=1
 ```
 
-3. Benchmarking:
-* vHive inline data transfers: `sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/inline/vhive/quick-warm-IAT10s.json`
+## Benchmarking:
+### vHive inline data transfers:
+```
+sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/inline/vhive/quick-warm-IAT10s.json
+```
 
-* vHive storage data transfers:
-    * Create K8s minio storage:
+### vHive storage data transfers:
+
+
+* Create K8s minio bucket:
+
+```
+wget https://dl.min.io/client/mc/release/linux-amd64/mc
+chmod +x mc
+sudo mv mc /usr/local/bin
+mc alias set myminio http://10.96.0.46:9000 minio minio123
+mc mb myminio/mybucket
+```
+
+* Create K8s minio storage:
+
 ```
 sudo mkdir -p /minio-storage
 cd ~/vhive/configs/storage/minio
@@ -50,11 +66,8 @@ kubectl apply -f deployment.yaml
 kubectl apply -f service.yaml
 ```
 
-    * Create K8s minio bucket:
-```
-mc alias set myminio http://10.96.0.46:9000 minio minio123
-mc mb myminio/mybucket
-```
 
-    * Run the tool:
-`sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/storage/vhive-minio/quick-warm-IAT10s.json`
+* Run the tool:
+```
+sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/storage/vhive-minio/quick-warm-IAT10s.json
+```
