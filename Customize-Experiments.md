@@ -5,15 +5,9 @@
 - `-r` specificExperimentFlag (default -1): Only run this particular experiment.
 - `-l` logLevelFlag (default "info"): Select logging level.
 
-### JSON Configuration File Example 
+### JSON Configuration File Details 
 Examples of valid experiment configurations can be found in folder `experiments`. Below is a table and a further discussion
  about the main elements of a configuration.
-
-| Title        | Bursts | BurstSizes | IATType       | PayloadLengthBytes     | DesiredServiceTimes    | CooldownSeconds     | GatewaysNumber | Provider        | Visualization | FunctionMemoryMB
-|--------------|--------|------------|---------------|------------------------|------------------------|---------------------|----------------|-----------------|---------------|-----------------
-| google       | 5000   | [1]        | deterministic | 0                      | ["50ms"]               | 1                   | 1              | www.google.com  | all           | 500
-| check1       | 50     | [100 10]   | stochastic    | 5                      | ["100ms"]              | 300                 | 150            |                 | cdf           | 1500
-| check2       | 1000   | [5 1 3]    | step          | 5                      | ["400ms"]              | 600                 | 100            | aws             |               | 300
 
 Experiment settings:
 - `Sequential` (default `false`) Boolean specifying whether to run the sub-experiments in parallel or sequentially.
