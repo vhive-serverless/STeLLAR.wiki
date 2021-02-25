@@ -15,9 +15,11 @@ Examples of valid experiment configurations can be found in folder `experiments`
 | check1       | 50     | [100 10]   | stochastic    | 5                      | ["100ms"]              | 300                 | 150            |                 | cdf           | 1500
 | check2       | 1000   | [5 1 3]    | step          | 5                      | ["400ms"]              | 600                 | 100            | aws             |               | 300
 
+Experiment settings:
 - `Sequential` (default `false`) Boolean specifying whether to run the sub-experiments in parallel or sequentially.
 - `Provider` (default `aws`) String representing the provider to be benchmarked (`aws`, misc. hostname).
 
+Sub-experiment array settings:
 - `Title` Name of directory created for the experiment.
 - `Bursts` Number of bursts (groups of simultaneous requests) which the latency profiler will trigger.
 - `BurstSizes` Number of requests to be sent in a burst. This is an array, e.g., `[1 2 3]` will send bursts as such: 1, 2, 3, 1, 2, 3 etc.
