@@ -1,4 +1,4 @@
-1. For the setup, please run:
+1. For the basic setup, please run:
 ```
 git clone --single-branch --branch deployment https://github.com/ease-lab/vhive-bench.git
 cd vhive-bench
@@ -7,7 +7,7 @@ sudo bash initialize_machine.sh
 
 2. Data transfer functions then need to be deployed to vHive:
 
-Save the following in `prod-cons.yaml`:
+* Save the following in `prod-cons.yaml`:
 ```
 apiVersion: serving.knative.dev/v1
 kind: Service
@@ -28,18 +28,17 @@ spec:
               value: "vhiveease/vhive-bench:latest"
 ```
 
-Start the VMs:
+* Start the VMs:
 ```
 kn service apply producer -f prod-cons.yaml --concurrency-target 1 --scale=1
 kn service apply consumer -f prod-cons.yaml --concurrency-target 1 --scale=1
 ```
 
 3. Benchmarking:
-* vHive inline data transfers:
-`sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/inline/vhive/quick-warm-IAT10s.json`
+* vHive inline data transfers: `sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/inline/vhive/quick-warm-IAT10s.json`
 
 * vHive storage data transfers:
-Create K8s minio storage:
+    * Create K8s minio storage:
 ```
 sudo mkdir -p ~/minio-storage
 cd ~/vhive/configs/storage/minio
@@ -48,5 +47,4 @@ kubectl apply -f pv-claim.yaml
 kubectl apply -f deployment.yaml
 kubectl apply -f service.yaml
 ```
-Run the tool:
 `sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/storage/vhive-minio/quick-warm-IAT10s.json`
