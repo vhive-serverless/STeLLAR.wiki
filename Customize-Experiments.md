@@ -22,8 +22,17 @@ Sub-experiment array settings:
 - `IATSeconds` Seconds to wait in-between bursts.
 - `PackageType` Can be `Zip` (essential for image size experiments) or `Image`.
 - `DesiredServiceTimes` Service times for the serverless function(s) to busy spin on.
-- `GatewaysNumber` (default `1`) Integer representing how many endpoints to use from the endpoints file for this sub-experiment.
+- `Parallelism` (default `1`) Integer representing how many endpoints to use from the endpoints file for this sub-experiment.
 - `Visualization` (default `cdf`) The type of visualization to create (`histogram`, `cdf`, `bar`, `all`, `none`).
 - `FunctionMemoryMB` (default `128`) How much memory should the benchmarked function allocate. *Note: does not do anything with vHive*
 - `DataTransferChainLength` (default `1`) Chain length to use for this data transfer experiment. If this is 1, this will simply be a burstiness experiment.
 - `StorageTransfer` (default `false`) Should the data transfer experiment use storage (e.g., S3 or minio) for the transmission?
+
+### Tool Formatting
+
+Each object in the `SubExperiments` array of a JSON configuration file will create its 
+own directory. Along with the title, further information appended at the end includes 
+memory allocated, the IAT used, and the transfer payload (if applicable).
+
+For example, an experiment with title `2chain` will create a directory 
+`2chain-128MB-IAT10s-10KBpayload`.
