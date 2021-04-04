@@ -47,6 +47,7 @@ sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/inline/
 * Create K8s minio storage:
 
 ```
+sudo chown -R $USER $HOME/.kube
 sudo mkdir -p /minio-storage
 cd ~/vhive/configs/storage/minio
 MINIO_NODE_NAME=$HOSTNAME MINIO_PATH=/minio-storage envsubst < pv.yaml | kubectl apply -f -
