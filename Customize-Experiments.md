@@ -28,7 +28,7 @@ Sub-experiment array settings:
 - `DataTransferChainLength` (default `1`) Chain length to use for this data transfer experiment. If this is 1, this will be a burstiness experiment.
 - `StorageTransfer` (default `false`) Should the data transfer experiment use storage (e.g., S3 or minio) for the transmission?
 
-### Tool Formatting
+### Tool Output
 
 Each object in the `SubExperiments` array of a JSON configuration file will create its own directory. Along with the title, further information appended at the end includes 
 memory allocated, the IAT used, and the transfer payload (if applicable).
