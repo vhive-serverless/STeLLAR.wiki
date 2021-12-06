@@ -6,7 +6,6 @@
 2. Perform some basic update operations, as well as install useful tools (e.g., tmux).
 ```
 cd vhive-bench/scripts/linux && bash setup.sh
-cd aws && bash setup.sh
 ```
 
 ## Deployment
