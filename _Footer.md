@@ -1,4 +1,4 @@
-Please note that we have only tested STeLLAR on machines with the following specifications (CloudLab xl170):
+Please note that we have only tested STeLLAR on machines with the following hardware specs (CloudLab xl170):
 - CPU: Ten-core Intel E5-2640v4 at 2.4 GHz
 - RAM: 64GB ECC Memory (4x 16 GB DDR4-2400 DIMMs)
 - Disk: Intel DC S3520 480 GB 6G SATA SSD
