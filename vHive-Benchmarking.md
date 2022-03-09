@@ -13,7 +13,7 @@ bash deploy_functions.sh # do this in directory vhive-bench/scripts/linux/vhive/
 ## Benchmarking:
 ### vHive inline data transfers:
 ```
-sudo ./main -o latency-samples -g endpoints -c experiments/data-transfer/inline/vhive/quick-warm-IAT10s.json
+sudo ./main -o latency-samples -g endpoints/vhive -c experiments/data-transfer/inline/vhive/warm.json
 ```
 
 ### vHive storage data transfers:
