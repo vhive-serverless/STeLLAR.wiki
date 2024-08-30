@@ -10,11 +10,11 @@ The workflows are configured to check out the main and continuous-benchmarking b
 
 ### The workflows schedule is as follows:
 
-- Sunday, 23:00 UTC    | Monday, 07:00 SGT: Provision VMs and set up self-hosted runners.
-- Monday, 00:00 UTC    | Monday, 08:00 SGT: Continuous Benchmarking Baseline Experiments.
-- Monday, 12:00 UTC    | Monday, 20:00 SGT: Continuous Benchmarking Image Size Experiments.
-- Tuesday, 00:00 UTC   | Tuesday, 08:00 SGT: Continuous Benchmarking Runtime Experiments.
-- Wednesday, 00:00 UTC | Wednesday, 08:00 SGT: Teardown VMs and remove self-hosted runners.
+- **Sunday, 23:00 UTC    | Monday, 07:00 SGT:** Provision VMs and set up self-hosted runners.
+- **Monday, 00:00 UTC    | Monday, 08:00 SGT:** Continuous Benchmarking Baseline Experiments.
+- **Monday, 12:00 UTC    | Monday, 20:00 SGT:** Continuous Benchmarking Image Size Experiments.
+- **Tuesday, 00:00 UTC   | Tuesday, 08:00 SGT:** Continuous Benchmarking Runtime Experiments.
+- **Wednesday, 00:00 UTC | Wednesday, 08:00 SGT:** Teardown VMs and remove self-hosted runners.
 
 _Note_: The workflow files are located under `.github/workflows` in the `main` branch. Baseline experiments are expected to complete on Monday (UTC), while Image Size and Runtime experiments should both conclude on Tuesday (UTC).
 
@@ -64,9 +64,16 @@ Compare the Google Cloud deployment code found in `src/setup/serverless-config.g
 _In src/setup/serverless-config.go in branch, continuous-benchmarking_
 
 
+Alternatives for Azure: We need to explore a similar deployment (like GCR) approach for Azure, potentially using the CLI or another method, to replace the deprecated Serverless Framework V3.
+
+You can work on this in a new branch. In this branch, once you change this and want to test, you can create a new workflow (specifically with an Azure job/experiment) or modify an existing workflow by commenting out non-Azure experiments/jobs to focus solely on Azure and run it to see if it works, any errors, etc.
+
+Authentication via Access Keys for AWS: 
+Serverless V4 will require authentication via the Serverless Framework Dashboard or a Serverless License Key, impacting AWS workflows. This change mandates that all users, both free and paid, authenticate through the CLI. 
+“To use this method in CI/CD pipelines, go to the [Access Keys view in Serverless Framework Dashboard](https://app.serverless.com/settings/accessKeys), create a new Access Key for CI/CD use, and save it as the `SERVERLESS_ACCESS_KEY` environment variable in your CI/CD pipeline.”
+This `SERVERLESS_ACCESS_KEY` can be used as an Action’s Secret in the workflow for AWS experiments.
+
 **AWS Runtime Experiment (Java) Failure -**
 With Java runtime, during deployment the CPU usage hits 99% and the operation gets cancelled. Due to this the runner on the EC2 instance is affected and goes offline becoming unable to take up any queued workflows. This time, when I tried restarting the runner in a new instance and re ran the workflows, Java runtime kept falling at the deployment step, while other workflows ran without errors. Earlier failures were not specific to the Java runtime experiment. 
 Finally on re running the workflow after 2-3 hours after failure (the runner was offline, but the instance gained a few CPU credits) the deployment step executed successfully with only around 20% CPU usage. So, not sure why this is not consistent and if the credits accumulation has a role to play.
 We can try a different option with more RAM, and see if the issue persists.
-
-
