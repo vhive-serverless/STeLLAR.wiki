@@ -32,7 +32,8 @@ During the experiments, the `./stellar` executable is run with specific flags ta
 Warm Instances: Requests are concentrated on a single or a few workers with a lower Inter-Arrival Time (IAT) between requests. This scenario evaluates the response times with instances that are already warm.
 Cold Instances: Requests are distributed among many workers (e.g., 50) with a higher IAT, meaning most instances are likely free or cold. In this setting, requests are distributed among these cold instances, allowing us to measure and evaluate the response times with cold instances. 
 For example, the command below is used for warm function invocations on AWS Lambda:
-cd src && ./stellar -a 356764711652 -o latency-samples -c ../continuous-benchmarking/experiments/warm-function-invocations/warm-baseline-aws.json -db -w 
+
+`cd src && ./stellar -a 356764711652 -o latency-samples -c ../continuous-benchmarking/experiments/warm-function-invocations/warm-baseline-aws.json -db -w`
 
 The JSON file would specify the experiment configurations such as IAT in seconds and Parallelism to specify the number of concurrent workers in one sub experiment/one burst of requests. `latency-samples` is the file path where the output statistics should be written. The db flag is set when the experiment results need to be written to the dashboard to display.
 To trace any issues at this step, refer to the `src/main.go` file in the `continuous-benchmarking` branch, then follow the flow through `src/setup/run.go`, `src/setup/serverless-config.go`, and `src/benchmarking/trigger.go`.
